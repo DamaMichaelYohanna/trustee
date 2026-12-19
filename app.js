@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TrustDNA - Interactive Engine & App Logic
+   Trustee - Interactive Engine & App Logic
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -407,8 +407,8 @@ function initSandboxModal() {
       
       // Generate random mock sandbox keys
       const randomHex = () => Math.random().toString(16).substring(2, 10);
-      const pubKey = `td_pub_test_${randomHex()}${randomHex()}`;
-      const secKey = `td_sec_test_${randomHex()}${randomHex()}`;
+      const pubKey = `tr_pub_test_${randomHex()}${randomHex()}`;
+      const secKey = `tr_sec_test_${randomHex()}${randomHex()}`;
 
       document.getElementById('gen-pub-key').value = pubKey;
       document.getElementById('gen-sec-key').value = secKey;

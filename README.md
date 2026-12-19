@@ -1,8 +1,8 @@
-# TrustDNA 🛡️
+# Trustee 🛡️
 > **The Programmable Trust Layer for Modern Digital Applications**  
 > *"Stripe for Risk & Security Decisions"*
 
-TrustDNA is a plug-in risk intelligence infrastructure layer that evaluates whether a user, device, session, or transaction should be trusted in real-time ($< 45\text{ms}$).
+Trustee is a plug-in risk intelligence infrastructure layer that evaluates whether a user, device, session, or transaction should be trusted in real-time ($< 45\text{ms}$).
 
 ---
 
@@ -17,7 +17,7 @@ TrustDNA is a plug-in risk intelligence infrastructure layer that evaluates whet
   - 🌐 **Network & VPN Shield**: Tor exit node detection, commercial VPNs, and datacenter proxy flags.
   - ✈️ **Impossible Travel**: Geographic velocity ($> 800\text{ km/h}$) concurrent session detection.
   - 🤖 **Bot & Automation Defense**: Headless browser (Puppeteer, Playwright, CDP) detection.
-- **Developer-First Integration**: 3-line frontend Web SDK (`@trustdna/web`) and simple REST APIs for Node.js, Python FastAPI, Go, and cURL.
+- **Developer-First Integration**: 3-line frontend Web SDK (`@trustee/web`) and simple REST APIs for Node.js, Python FastAPI, Go, and cURL.
 - **Configurable Policy Engine**: Define custom enforcement thresholds without redeploying applications.
 
 ---
@@ -27,8 +27,8 @@ TrustDNA is a plug-in risk intelligence infrastructure layer that evaluates whet
 ### 1. Run the Interactive Showcase Locally
 ```bash
 # Clone the repository
-git clone https://github.com/DamaMichaelYohanna/trustDNA.git
-cd trustDNA
+git clone https://github.com/DamaMichaelYohanna/trustee.git
+cd trustee
 
 # Start local server
 python -m http.server 5173
@@ -37,7 +37,7 @@ Open **[http://localhost:5173](http://localhost:5173)** in your browser to exper
 
 ### 2. Deploy to Vercel
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/DamaMichaelYohanna/trustDNA)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/DamaMichaelYohanna/trustee)
 
 #### Option A: One-Click Deploy
 Click the **Deploy with Vercel** button above to fork and deploy instantly.
@@ -55,22 +55,22 @@ Vercel will automatically detect `vercel.json` and deploy your project with the 
 
 ### Frontend (Web SDK)
 ```html
-<script src="https://cdn.trustdna.com/v1/sdk.js"></script>
+<script src="https://cdn.trustee.com/v1/sdk.js"></script>
 <script>
-  const trustdna = TrustDNA.init({ publishableKey: "td_pub_live_xxxx" });
-  const telemetryToken = await trustdna.getTelemetryToken();
+  const trustee = Trustee.init({ publishableKey: "tr_pub_live_xxxx" });
+  const telemetryToken = await trustee.getTelemetryToken();
   // Send telemetryToken along with your action payload to your backend
 </script>
 ```
 
 ### Backend (Node.js)
 ```javascript
-import { TrustDNA } from "@trustdna/node";
-const trustdna = new TrustDNA({ secretKey: process.env.TRUSTDNA_SECRET_KEY });
+import { Trustee } from "@trustee/node";
+const trustee = new Trustee({ secretKey: process.env.TRUSTEE_SECRET_KEY });
 
-const assessment = await trustdna.risk.evaluate({
+const assessment = await trustee.risk.evaluate({
   userId: req.user.id,
-  telemetryToken: req.body.trustdna_token,
+  telemetryToken: req.body.trustee_token,
   transaction: { amount: 450000, currency: "NGN" }
 });
 
@@ -82,4 +82,4 @@ if (assessment.decision === "challenge") {
 ---
 
 ## 📄 License
-MIT © 2026 TrustDNA Technologies, Inc.
+MIT © 2026 Trustee Technologies, Inc.

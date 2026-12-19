@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TrustDNA | The Programmable Trust Layer for Digital Applications</title>
+  <title>Trustee | The Programmable Trust Layer for Digital Applications</title>
   <meta name="description" content="Stripe for risk and security decisions. Plug-in risk intelligence that evaluates whether a user, device, session, or transaction should be trusted in real-time.">
   
   <!-- Fonts -->
@@ -30,7 +30,7 @@
             <path d="m9 12 2 2 4-4"/>
           </svg>
         </div>
-        <span class="brand-text">Trust<span class="brand-accent">DNA</span></span>
+        <span class="brand-text">Trust<span class="brand-accent">ee</span></span>
         <span class="badge badge-pulse">v1.0 BETA</span>
       </a>
 
@@ -111,7 +111,7 @@
         <div class="arch-dot red"></div>
         <div class="arch-dot yellow"></div>
         <div class="arch-dot green"></div>
-        <span class="arch-title">TrustDNA Ingestion & Decision Pipeline</span>
+        <span class="arch-title">Trustee Ingestion & Decision Pipeline</span>
         <span class="live-tag"><span class="ping-dot"></span> LIVE PIPELINE ACTIVE</span>
       </div>
       
@@ -129,7 +129,7 @@
 
         <div class="flow-step highlight-step">
           <div class="step-icon">⚡</div>
-          <div class="step-title">TrustDNA Core</div>
+          <div class="step-title">Trustee Core</div>
           <div class="step-desc">Device • Behavior • Network • Tx</div>
         </div>
 
@@ -157,7 +157,7 @@
       <span class="section-tag">HERO INTERACTIVE SHOWCASE</span>
       <h2 class="section-title">Test the Risk Engine in Real-Time</h2>
       <p class="section-desc">
-        Tweak signals below or click real-world presets. Watch TrustDNA's modular plugin engine calculate risk scores, determine decisions, and output explainable JSON in milliseconds.
+        Tweak signals below or click real-world presets. Watch Trustee's modular plugin engine calculate risk scores, determine decisions, and output explainable JSON in milliseconds.
       </p>
     </div>
 
@@ -274,7 +274,7 @@
         <div class="sim-card-header">
           <div class="header-left">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            <h3>TrustDNA Risk Assessment</h3>
+            <h3>Trustee Risk Assessment</h3>
           </div>
           <div class="eval-speed">
             <span class="pulse-green"></span>
@@ -408,18 +408,18 @@
               <span>Copy</span>
             </button>
           </div>
-          <pre class="code-block"><code><span class="comment">&lt;!-- 1. Include TrustDNA Web SDK (&lt; 20KB, Zero-Dependency) --&gt;</span>
-<span class="keyword">&lt;script</span> <span class="attr">src</span>=<span class="string">"https://cdn.trustdna.com/v1/sdk.js"</span><span class="keyword">&gt;&lt;/script&gt;</span>
+          <pre class="code-block"><code><span class="comment">&lt;!-- 1. Include Trustee Web SDK (&lt; 20KB, Zero-Dependency) --&gt;</span>
+<span class="keyword">&lt;script</span> <span class="attr">src</span>=<span class="string">"https://cdn.trustee.com/v1/sdk.js"</span><span class="keyword">&gt;&lt;/script&gt;</span>
 
 <span class="keyword">&lt;script&gt;</span>
   <span class="comment">// 2. Initialize with your Publishable Key</span>
-  <span class="keyword">const</span> trustdna = <span class="type">TrustDNA</span>.<span class="func">init</span>({
-    <span class="prop">publishableKey</span>: <span class="string">"td_pub_live_9a8f4c2e11"</span>
+  <span class="keyword">const</span> trustee = <span class="type">Trustee</span>.<span class="func">init</span>({
+    <span class="prop">publishableKey</span>: <span class="string">"tr_pub_live_9a8f4c2e11"</span>
   });
 
   <span class="comment">// 3. Collect non-intrusive telemetry token on transaction or login</span>
   <span class="keyword">async function</span> <span class="func">onPaymentSubmit</span>() {
-    <span class="keyword">const</span> telemetryToken = <span class="keyword">await</span> trustdna.<span class="func">getTelemetryToken</span>();
+    <span class="keyword">const</span> telemetryToken = <span class="keyword">await</span> trustee.<span class="func">getTelemetryToken</span>();
     
     <span class="comment">// Pass token along with your API request to your backend</span>
     <span class="keyword">await</span> <span class="func">fetch</span>(<span class="string">"/api/transfer"</span>, {
@@ -427,7 +427,7 @@
       <span class="prop">body</span>: <span class="type">JSON</span>.<span class="func">stringify</span>({
         <span class="prop">amount</span>: <span class="number">450000</span>,
         <span class="prop">currency</span>: <span class="string">"NGN"</span>,
-        <span class="prop">trustdna_token</span>: telemetryToken
+        <span class="prop">trustee_token</span>: telemetryToken
       })
     });
   }
@@ -443,17 +443,17 @@
               <span>Copy</span>
             </button>
           </div>
-          <pre class="code-block"><code><span class="keyword">import</span> { <span class="type">TrustDNA</span> } <span class="keyword">from</span> <span class="string">"@trustdna/node"</span>;
+          <pre class="code-block"><code><span class="keyword">import</span> { <span class="type">Trustee</span> } <span class="keyword">from</span> <span class="string">"@trustee/node"</span>;
 
-<span class="keyword">const</span> trustdna = <span class="keyword">new</span> <span class="type">TrustDNA</span>({
-  <span class="prop">secretKey</span>: process.env.<span class="prop">TRUSTDNA_SECRET_KEY</span>
+<span class="keyword">const</span> trustee = <span class="keyword">new</span> <span class="type">Trustee</span>({
+  <span class="prop">secretKey</span>: process.env.<span class="prop">TRUSTEE_SECRET_KEY</span>
 });
 
 app.<span class="func">post</span>(<span class="string">"/api/transfer"</span>, <span class="keyword">async</span> (req, res) =&gt; {
-  <span class="comment">// Query real-time risk decision from TrustDNA</span>
-  <span class="keyword">const</span> assessment = <span class="keyword">await</span> trustdna.risk.<span class="func">evaluate</span>({
+  <span class="comment">// Query real-time risk decision from Trustee</span>
+  <span class="keyword">const</span> assessment = <span class="keyword">await</span> trustee.risk.<span class="func">evaluate</span>({
     <span class="prop">userId</span>: req.user.id,
-    <span class="prop">telemetryToken</span>: req.body.trustdna_token,
+    <span class="prop">telemetryToken</span>: req.body.trustee_token,
     <span class="prop">transaction</span>: {
       <span class="prop">amount</span>: req.body.amount,
       <span class="prop">currency</span>: <span class="string">"NGN"</span>
@@ -485,9 +485,9 @@ app.<span class="func">post</span>(<span class="string">"/api/transfer"</span>, 
             </button>
           </div>
           <pre class="code-block"><code><span class="keyword">from</span> fastapi <span class="keyword">import</span> FastAPI, HTTPException
-<span class="keyword">from</span> trustdna <span class="keyword">import</span> TrustDNAClient
+<span class="keyword">from</span> trustee <span class="keyword">import</span> TrusteeClient
 
-client = <span class="type">TrustDNAClient</span>(secret_key=<span class="string">"td_sec_live_9a8f4c2e11"</span>)
+client = <span class="type">TrusteeClient</span>(secret_key=<span class="string">"tr_sec_live_9a8f4c2e11"</span>)
 app = <span class="func">FastAPI</span>()
 
 <span class="keyword">@app.post</span>(<span class="string">"/api/transfer"</span>)
@@ -495,7 +495,7 @@ app = <span class="func">FastAPI</span>()
     <span class="comment"># Evaluate risk in &lt; 40ms</span>
     assessment = <span class="keyword">await</span> client.risk.<span class="func">evaluate</span>(
         user_id=payload.user_id,
-        telemetry_token=payload.trustdna_token,
+        telemetry_token=payload.trustee_token,
         transaction={<span class="string">"amount"</span>: payload.amount, <span class="string">"currency"</span>: <span class="string">"NGN"</span>}
     )
 
@@ -518,12 +518,12 @@ app = <span class="func">FastAPI</span>()
               <span>Copy</span>
             </button>
           </div>
-          <pre class="code-block"><code>curl -X POST https://api.trustdna.com/v1/risk/evaluate \
-  -H <span class="string">"Authorization: Bearer td_sec_live_9a8f4c2e11"</span> \
+          <pre class="code-block"><code>curl -X POST https://api.trustee.com/v1/risk/evaluate \
+  -H <span class="string">"Authorization: Bearer tr_sec_live_9a8f4c2e11"</span> \
   -H <span class="string">"Content-Type: application/json"</span> \
   -d <span class="string">'{
     "customer_id": "usr_82931",
-    "telemetry_token": "td_tok_live_7x89ab12cd",
+    "telemetry_token": "tr_tok_live_7x89ab12cd",
     "event_type": "transaction",
     "transaction": {
       "amount": 450000,
@@ -535,14 +535,14 @@ app = <span class="func">FastAPI</span>()
         <!-- Webhook Tab -->
         <div class="tab-pane" id="pane-webhook">
           <div class="code-snippet-header">
-            <span class="file-name">webhooks/trustdna.js</span>
+            <span class="file-name">webhooks/trustee.js</span>
             <button class="btn-copy-code" data-code="webhook">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
               <span>Copy</span>
             </button>
           </div>
-          <pre class="code-block"><code><span class="comment">// Handle asynchronous security events sent from TrustDNA</span>
-app.<span class="func">post</span>(<span class="string">"/webhooks/trustdna"</span>, <span class="keyword">async</span> (req, res) =&gt; {
+          <pre class="code-block"><code><span class="comment">// Handle asynchronous security events sent from Trustee</span>
+app.<span class="func">post</span>(<span class="string">"/webhooks/trustee"</span>, <span class="keyword">async</span> (req, res) =&gt; {
   <span class="keyword">const</span> event = req.body;
 
   <span class="keyword">switch</span> (event.type) {
@@ -685,7 +685,7 @@ app.<span class="func">post</span>(<span class="string">"/webhooks/trustdna"</sp
       <span class="section-tag">CUSTOM RULES ENGINE</span>
       <h2 class="section-title">You Control the Business Rules</h2>
       <p class="section-desc">
-        TrustDNA delivers intelligent scores and explainable signals. Your team decides the exact business enforcement rules through code or the dashboard.
+        Trustee delivers intelligent scores and explainable signals. Your team decides the exact business enforcement rules through code or the dashboard.
       </p>
     </div>
 
@@ -738,7 +738,7 @@ app.<span class="func">post</span>(<span class="string">"/webhooks/trustdna"</sp
       <div class="policy-narrative-card">
         <h3>Why Configurable Policies Matter</h3>
         <p>
-          Unlike legacy "black box" AI vendors that force binary decisions on your application, TrustDNA empowers your risk team with full autonomy:
+          Unlike legacy "black box" AI vendors that force binary decisions on your application, Trustee empowers your risk team with full autonomy:
         </p>
 
         <div class="feature-bullets">
@@ -773,7 +773,7 @@ app.<span class="func">post</span>(<span class="string">"/webhooks/trustdna"</sp
       <span class="section-tag">ZERO-PII PRIVACY BY DESIGN</span>
       <h2 class="section-title">We Don't Want Your Customer Database</h2>
       <p class="section-desc">
-        Never surrender sensitive user data to train third-party AI models. TrustDNA evaluates risk exclusively on opaque security features and hardware signals.
+        Never surrender sensitive user data to train third-party AI models. Trustee evaluates risk exclusively on opaque security features and hardware signals.
       </p>
     </div>
 
@@ -794,11 +794,11 @@ app.<span class="func">post</span>(<span class="string">"/webhooks/trustdna"</sp
         </ul>
       </div>
 
-      <!-- TrustDNA Way -->
+      <!-- Trustee Way -->
       <div class="privacy-card good-card">
         <div class="card-status-header text-cyan">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-          <span>TrustDNA Zero-PII Model (Clean & Compliant)</span>
+          <span>Trustee Zero-PII Model (Clean & Compliant)</span>
         </div>
         <p class="privacy-card-sub">Processes only security-relevant, non-PII telemetry:</p>
         <ul class="data-list good-list">
@@ -888,7 +888,7 @@ app.<span class="func">post</span>(<span class="string">"/webhooks/trustdna"</sp
     <div class="cta-banner-card">
       <div class="cta-content">
         <h2>Ready to plug risk intelligence into your app?</h2>
-        <p>Get instant sandbox API keys and start testing TrustDNA in under 5 minutes.</p>
+        <p>Get instant sandbox API keys and start testing Trustee in under 5 minutes.</p>
       </div>
       <button id="cta-sandbox-btn" class="btn btn-primary btn-lg">
         <span>Get Your Sandbox API Key</span>
@@ -908,7 +908,7 @@ app.<span class="func">post</span>(<span class="string">"/webhooks/trustdna"</sp
               <path d="m9 12 2 2 4-4"/>
             </svg>
           </div>
-          <span class="brand-text">Trust<span class="brand-accent">DNA</span></span>
+          <span class="brand-text">Trust<span class="brand-accent">ee</span></span>
         </div>
         <p class="footer-tagline">
           The programmable trust and risk intelligence layer for modern digital applications.
@@ -946,7 +946,7 @@ app.<span class="func">post</span>(<span class="string">"/webhooks/trustdna"</sp
     </div>
 
     <div class="container footer-bottom">
-      <div>© 2026 TrustDNA Technologies, Inc. All rights reserved.</div>
+      <div>© 2026 Trustee Technologies, Inc. All rights reserved.</div>
       <div class="system-status">
         <span class="pulse-green"></span> All Systems Operational (Latency: 28ms)
       </div>
@@ -968,7 +968,7 @@ app.<span class="func">post</span>(<span class="string">"/webhooks/trustdna"</sp
 
       <div class="modal-body" id="modal-form-view">
         <p class="modal-desc">
-          Generate an instant test environment organization with sandbox API keys to start testing the TrustDNA SDK.
+          Generate an instant test environment organization with sandbox API keys to start testing the Trustee SDK.
         </p>
 
         <form id="sandbox-gen-form">
@@ -998,7 +998,7 @@ app.<span class="func">post</span>(<span class="string">"/webhooks/trustdna"</sp
         <div class="key-box">
           <label>Publishable Client Key (For Frontend Web SDK):</label>
           <div class="key-input-row">
-            <input type="text" readonly id="gen-pub-key" class="key-input" value="td_pub_test_9a8f4c2e11894d2a">
+            <input type="text" readonly id="gen-pub-key" class="key-input" value="tr_pub_test_9a8f4c2e11894d2a">
             <button class="btn-copy-key" data-target="gen-pub-key">Copy</button>
           </div>
         </div>
@@ -1006,7 +1006,7 @@ app.<span class="func">post</span>(<span class="string">"/webhooks/trustdna"</sp
         <div class="key-box">
           <label>Secret API Key (For Backend Risk Evaluation):</label>
           <div class="key-input-row">
-            <input type="text" readonly id="gen-sec-key" class="key-input" value="td_sec_test_7f2b1d9c4e098a5e">
+            <input type="text" readonly id="gen-sec-key" class="key-input" value="tr_sec_test_7f2b1d9c4e098a5e">
             <button class="btn-copy-key" data-target="gen-sec-key">Copy</button>
           </div>
         </div>
